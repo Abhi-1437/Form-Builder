@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Drag and Drop Form Builder</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<header class="app-header">
+			<div class="title-wrap">
+				<span class="title-kicker">Form Studio</span>
+				<h1>Drag and Drop Form Builder</h1>
+			</div>
+			<div class="header-actions">
+				<button class="btn ghost" id="toggle-preview">Preview</button>
+				<button class="btn ghost" id="toggle-theme">Dark Mode</button>
+				<button class="btn ghost" id="undo-btn">Undo</button>
+				<button class="btn ghost" id="redo-btn">Redo</button>
+			</div>
+		</header>
+
+		<main class="layout">
+			<aside class="panel left-panel">
+				<div class="panel-header">
+					<h2>Fields</h2>
+					<p>Drag into the canvas</p>
+				</div>
+				<ul class="field-list" id="field-palette">
+					<li class="palette-item" draggable="true" data-type="text">Text Input</li>
+					<li class="palette-item" draggable="true" data-type="email">Email Input</li>
+					<li class="palette-item" draggable="true" data-type="password">Password</li>
+					<li class="palette-item" draggable="true" data-type="number">Number</li>
+					<li class="palette-item" draggable="true" data-type="textarea">Textarea</li>
+					<li class="palette-item" draggable="true" data-type="radio">Radio Button</li>
+					<li class="palette-item" draggable="true" data-type="checkbox">Checkbox</li>
+					<li class="palette-item" draggable="true" data-type="select">Dropdown</li>
+					<li class="palette-item" draggable="true" data-type="date">Date Picker</li>
+					<li class="palette-item" draggable="true" data-type="submit">Submit Button</li>
+				</ul>
+			</aside>
+
+			<section class="canvas" aria-label="Form Canvas">
+				<div class="canvas-header">
+					<h2>Form Canvas</h2>
+					<div class="canvas-actions">
+						<button class="btn" id="generate-json">Generate JSON</button>
+						<button class="btn" id="generate-html">Generate HTML</button>
+						<button class="btn" id="export-json">Export JSON</button>
+						<label class="btn ghost" for="import-json">Import JSON</label>
+						<input type="file" id="import-json" accept="application/json" hidden />
+					</div>
+				</div>
+				<div id="form-canvas" class="canvas-body" role="list"></div>
+			</section>
+
+			<aside class="panel right-panel">
+				<div class="panel-header">
+					<h2>Properties</h2>
+					<p>Edit the selected field</p>
+				</div>
+				<div id="properties-panel" class="properties"></div>
+				<div class="output">
+					<h3>JSON Output</h3>
+					<textarea id="json-output" rows="7" readonly></textarea>
+					<h3>HTML Output</h3>
+					<textarea id="html-output" rows="7" readonly></textarea>
+				</div>
+			</aside>
+		</main>
+
+		<script src="script.js"></script>
+	</body>
+</html>
